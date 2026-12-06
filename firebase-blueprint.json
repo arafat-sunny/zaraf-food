@@ -1,0 +1,548 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Registered customer profile with PII isolated to owner and admins.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 200 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 20, "pattern": "^(\\+880|0)?1[3-9][0-9]{8}$" },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "blocked": { "type": "boolean" },
+        "internalNotes": { "type": "string", "maxLength": 1000 },
+        "deletionRequested": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "blocked", "createdAt", "updatedAt"]
+    },
+    "UserAddress": {
+      "title": "UserAddress",
+      "description": "Saved Bangladeshi delivery address for a customer.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "label": { "type": "string", "maxLength": 40 },
+        "recipientName": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 20 },
+        "division": { "type": "string", "maxLength": 60 },
+        "district": { "type": "string", "maxLength": 60 },
+        "upazila": { "type": "string", "maxLength": 80 },
+        "area": { "type": "string", "maxLength": 100 },
+        "streetAddress": { "type": "string", "maxLength": 300 },
+        "postalCode": { "type": "string", "maxLength": 16 },
+        "deliveryInstructions": { "type": "string", "maxLength": 300 },
+        "isDefault": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "label", "recipientName", "phone", "division", "district", "upazila", "streetAddress", "isDefault", "createdAt", "updatedAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized administrator account and RBAC role assignment.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 200 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "role": {
+          "type": "string",
+          "enum": ["Super Admin", "Administrator", "Order Manager", "Product Manager", "Inventory Manager", "Customer Support", "Content Editor"]
+        },
+        "permissions": { "type": "array" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "permissions", "active", "createdAt", "updatedAt"]
+    },
+    "RoleDefinition": {
+      "title": "RoleDefinition",
+      "description": "Configurable RBAC role definition.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 60 },
+        "description": { "type": "string", "maxLength": 300 },
+        "permissions": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "permissions", "updatedAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Product category or subcategory.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 120 },
+        "nameBn": { "type": "string", "maxLength": 120 },
+        "slug": { "type": "string", "maxLength": 120, "pattern": "^[a-z0-9-]+$" },
+        "description": { "type": "string", "maxLength": 600 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "parentId": { "type": "string", "maxLength": 128 },
+        "sortOrder": { "type": "number" },
+        "enabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "slug", "sortOrder", "enabled", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Organic food product with weight/size variations, pricing, and SEO metadata.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 180 },
+        "nameBn": { "type": "string", "maxLength": 180 },
+        "slug": { "type": "string", "maxLength": 180 },
+        "sku": { "type": "string", "maxLength": 64 },
+        "categoryId": { "type": "string", "maxLength": 128 },
+        "categoryName": { "type": "string", "maxLength": 120 },
+        "brand": { "type": "string", "maxLength": 80 },
+        "productType": { "type": "string", "maxLength": 60 },
+        "regularPrice": { "type": "number" },
+        "salePrice": { "type": "number" },
+        "costPrice": { "type": "number" },
+        "stock": { "type": "number" },
+        "lowStockThreshold": { "type": "number" },
+        "weightGrams": { "type": "number" },
+        "images": { "type": "array" },
+        "variations": { "type": "array" },
+        "shortDescription": { "type": "string", "maxLength": 500 },
+        "description": { "type": "string", "maxLength": 5000 },
+        "ingredients": { "type": "string", "maxLength": 1000 },
+        "nutritionalInfo": { "type": "string", "maxLength": 1000 },
+        "storageInstructions": { "type": "string", "maxLength": 600 },
+        "originInfo": { "type": "string", "maxLength": 300 },
+        "packagingInfo": { "type": "string", "maxLength": 300 },
+        "deliveryNote": { "type": "string", "maxLength": 400 },
+        "featured": { "type": "boolean" },
+        "isNewArrival": { "type": "boolean" },
+        "isBestSeller": { "type": "boolean" },
+        "published": { "type": "boolean" },
+        "archived": { "type": "boolean" },
+        "salesCount": { "type": "number" },
+        "ratingAvg": { "type": "number" },
+        "reviewCount": { "type": "number" },
+        "seoTitle": { "type": "string", "maxLength": 160 },
+        "seoDescription": { "type": "string", "maxLength": 320 },
+        "keywords": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "slug", "sku", "categoryId", "regularPrice", "stock", "images", "published", "archived", "createdAt", "updatedAt"]
+    },
+    "ProductReview": {
+      "title": "ProductReview",
+      "description": "Customer product review subject to admin moderation.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "authorName": { "type": "string", "maxLength": 100 },
+        "rating": { "type": "number" },
+        "comment": { "type": "string", "maxLength": 1500 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "verifiedPurchase": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "reported": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "userId", "authorName", "rating", "comment", "verifiedPurchase", "status", "reported", "createdAt", "updatedAt"]
+    },
+    "Wishlist": {
+      "title": "Wishlist",
+      "description": "Signed-in customer wishlist.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "productIds": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "productIds", "updatedAt"]
+    },
+    "Cart": {
+      "title": "Cart",
+      "description": "Signed-in customer persisted shopping cart.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "items": { "type": "array" },
+        "couponCode": { "type": "string", "maxLength": 40 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "items", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order with Bangladeshi delivery details, payment status, and courier tracking.",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string", "maxLength": 40 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "isGuest": { "type": "boolean" },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 20 },
+        "altPhone": { "type": "string", "maxLength": 20 },
+        "email": { "type": "string", "maxLength": 200 },
+        "division": { "type": "string", "maxLength": 60 },
+        "district": { "type": "string", "maxLength": 60 },
+        "upazila": { "type": "string", "maxLength": 80 },
+        "area": { "type": "string", "maxLength": 100 },
+        "fullAddress": { "type": "string", "maxLength": 400 },
+        "orderNotes": { "type": "string", "maxLength": 500 },
+        "items": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "discount": { "type": "number" },
+        "couponCode": { "type": "string", "maxLength": 40 },
+        "deliveryCharge": { "type": "number" },
+        "total": { "type": "number" },
+        "paymentMethod": { "type": "string", "maxLength": 40 },
+        "paymentStatus": { "type": "string", "enum": ["pending", "paid", "failed", "cancelled", "refunded"] },
+        "transactionId": { "type": "string", "maxLength": 120 },
+        "status": {
+          "type": "string",
+          "enum": ["Pending", "Confirmed", "Processing", "Ready to Ship", "Shipped", "Out for Delivery", "Delivered", "Cancelled", "Returned", "Refunded"]
+        },
+        "statusHistory": { "type": "array" },
+        "courierProvider": { "type": "string", "maxLength": 60 },
+        "trackingId": { "type": "string", "maxLength": 120 },
+        "codCollected": { "type": "boolean" },
+        "stockDeducted": { "type": "boolean" },
+        "internalNotes": { "type": "string", "maxLength": 1000 },
+        "customerNotes": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderNumber", "isGuest", "customerName", "phone", "district", "upazila", "fullAddress", "items", "subtotal", "discount", "deliveryCharge", "total", "paymentMethod", "paymentStatus", "status", "statusHistory", "stockDeducted", "createdAt", "updatedAt"]
+    },
+    "OrderTracking": {
+      "title": "OrderTracking",
+      "description": "PII-free public order tracking snapshot indexed by orderNumber.",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string", "maxLength": 40 },
+        "status": { "type": "string", "maxLength": 40 },
+        "paymentStatus": { "type": "string", "maxLength": 40 },
+        "courierProvider": { "type": "string", "maxLength": 60 },
+        "trackingId": { "type": "string", "maxLength": 120 },
+        "district": { "type": "string", "maxLength": 60 },
+        "statusHistory": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderNumber", "status", "paymentStatus", "statusHistory", "updatedAt"]
+    },
+    "Coupon": {
+      "title": "Coupon",
+      "description": "Promotional coupon or discount rule.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "maxLength": 40 },
+        "type": { "type": "string", "enum": ["percentage", "fixed", "free_shipping", "product", "category"] },
+        "value": { "type": "number" },
+        "minPurchase": { "type": "number" },
+        "maxDiscount": { "type": "number" },
+        "usageLimit": { "type": "number" },
+        "usedCount": { "type": "number" },
+        "perCustomerLimit": { "type": "number" },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "startDate": { "type": "string", "maxLength": 40 },
+        "expiryDate": { "type": "string", "maxLength": 40 },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "type", "value", "minPurchase", "active", "createdAt", "updatedAt"]
+    },
+    "InventoryMovement": {
+      "title": "InventoryMovement",
+      "description": "Stock adjustment audit entry.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "maxLength": 128 },
+        "productName": { "type": "string", "maxLength": 180 },
+        "sku": { "type": "string", "maxLength": 64 },
+        "type": { "type": "string", "enum": ["stock_in", "stock_out", "damaged", "order_deduct", "order_restore", "adjustment"] },
+        "quantityDelta": { "type": "number" },
+        "reason": { "type": "string", "maxLength": 300 },
+        "performedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "productName", "type", "quantityDelta", "performedBy", "createdAt"]
+    },
+    "Supplier": {
+      "title": "Supplier",
+      "description": "Organic product supplier record.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 150 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "email": { "type": "string", "maxLength": 200 },
+        "address": { "type": "string", "maxLength": 300 },
+        "productsSupplied": { "type": "string", "maxLength": 400 },
+        "outstandingBalance": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "phone", "outstandingBalance", "createdAt", "updatedAt"]
+    },
+    "Purchase": {
+      "title": "Purchase",
+      "description": "Supplier purchase order entry.",
+      "type": "object",
+      "properties": {
+        "supplierId": { "type": "string", "maxLength": 128 },
+        "supplierName": { "type": "string", "maxLength": 150 },
+        "productId": { "type": "string", "maxLength": 128 },
+        "productName": { "type": "string", "maxLength": 180 },
+        "quantity": { "type": "number" },
+        "unitCost": { "type": "number" },
+        "totalCost": { "type": "number" },
+        "paymentStatus": { "type": "string", "enum": ["paid", "partial", "unpaid"] },
+        "purchaseDate": { "type": "string", "maxLength": 40 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["supplierId", "productId", "quantity", "unitCost", "totalCost", "paymentStatus", "purchaseDate", "createdAt"]
+    },
+    "Expense": {
+      "title": "Expense",
+      "description": "Operational business expense record.",
+      "type": "object",
+      "properties": {
+        "category": {
+          "type": "string",
+          "enum": ["Product purchasing", "Packaging", "Delivery", "Marketing", "Staff", "Rent", "Utilities", "Other expenses"]
+        },
+        "amount": { "type": "number" },
+        "date": { "type": "string", "maxLength": 40 },
+        "paymentMethod": { "type": "string", "maxLength": 60 },
+        "description": { "type": "string", "maxLength": 500 },
+        "attachmentUrl": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["category", "amount", "date", "paymentMethod", "createdAt"]
+    },
+    "ShippingZone": {
+      "title": "ShippingZone",
+      "description": "Bangladesh delivery zone rate and COD availability rule.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 100 },
+        "code": { "type": "string", "maxLength": 40 },
+        "districts": { "type": "array" },
+        "baseCharge": { "type": "number" },
+        "perKgCharge": { "type": "number" },
+        "freeShippingThreshold": { "type": "number" },
+        "codAvailable": { "type": "boolean" },
+        "estimatedDays": { "type": "string", "maxLength": 40 },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "code", "baseCharge", "codAvailable", "active", "updatedAt"]
+    },
+    "Shipment": {
+      "title": "Shipment",
+      "description": "Courier shipment dispatch record.",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string", "maxLength": 128 },
+        "orderNumber": { "type": "string", "maxLength": 40 },
+        "courierProvider": { "type": "string", "maxLength": 60 },
+        "trackingId": { "type": "string", "maxLength": 120 },
+        "status": { "type": "string", "maxLength": 60 },
+        "mode": { "type": "string", "enum": ["api", "manual"] },
+        "notes": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderId", "orderNumber", "courierProvider", "trackingId", "status", "mode", "createdAt", "updatedAt"]
+    },
+    "ReturnRequest": {
+      "title": "ReturnRequest",
+      "description": "Customer return or refund request.",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string", "maxLength": 128 },
+        "orderNumber": { "type": "string", "maxLength": 40 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "reason": { "type": "string", "maxLength": 800 },
+        "requestType": { "type": "string", "enum": ["return", "refund"] },
+        "amount": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected", "refunded"] },
+        "adminNote": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderId", "orderNumber", "userId", "reason", "requestType", "status", "createdAt", "updatedAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "In-app notification for admin or customer.",
+      "type": "object",
+      "properties": {
+        "audience": { "type": "string", "enum": ["admin", "customer"] },
+        "targetUserId": { "type": "string", "maxLength": 128 },
+        "type": { "type": "string", "maxLength": 60 },
+        "title": { "type": "string", "maxLength": 180 },
+        "message": { "type": "string", "maxLength": 500 },
+        "link": { "type": "string", "maxLength": 300 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["audience", "type", "title", "message", "read", "createdAt"]
+    },
+    "HomepageSection": {
+      "title": "HomepageSection",
+      "description": "CMS-configurable homepage section.",
+      "type": "object",
+      "properties": {
+        "sectionKey": { "type": "string", "maxLength": 80 },
+        "title": { "type": "string", "maxLength": 200 },
+        "subtitle": { "type": "string", "maxLength": 500 },
+        "enabled": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "backgroundColor": { "type": "string", "maxLength": 40 },
+        "ctaLabel": { "type": "string", "maxLength": 80 },
+        "ctaLink": { "type": "string", "maxLength": 200 },
+        "secondaryCtaLabel": { "type": "string", "maxLength": 80 },
+        "secondaryCtaLink": { "type": "string", "maxLength": 200 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "content": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sectionKey", "title", "enabled", "sortOrder", "updatedAt"]
+    },
+    "NavigationMenu": {
+      "title": "NavigationMenu",
+      "description": "CMS navigation menu configuration.",
+      "type": "object",
+      "properties": {
+        "location": { "type": "string", "enum": ["header", "footer_quick", "footer_service"] },
+        "items": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["location", "items", "updatedAt"]
+    },
+    "CmsPage": {
+      "title": "CmsPage",
+      "description": "Editable storefront page (About, Contact, FAQ, Policies).",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "maxLength": 100 },
+        "title": { "type": "string", "maxLength": 200 },
+        "subtitle": { "type": "string", "maxLength": 400 },
+        "body": { "type": "string", "maxLength": 20000 },
+        "items": { "type": "array" },
+        "seoTitle": { "type": "string", "maxLength": 160 },
+        "seoDescription": { "type": "string", "maxLength": 320 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slug", "title", "body", "updatedAt"]
+    },
+    "BlogPost": {
+      "title": "BlogPost",
+      "description": "Journal / blog article.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 200 },
+        "slug": { "type": "string", "maxLength": 200 },
+        "excerpt": { "type": "string", "maxLength": 500 },
+        "content": { "type": "string", "maxLength": 25000 },
+        "coverImage": { "type": "string", "maxLength": 500 },
+        "category": { "type": "string", "maxLength": 80 },
+        "tags": { "type": "array" },
+        "author": { "type": "string", "maxLength": 100 },
+        "published": { "type": "boolean" },
+        "publishedAt": { "type": "string", "maxLength": 40 },
+        "seoTitle": { "type": "string", "maxLength": 160 },
+        "seoDescription": { "type": "string", "maxLength": 320 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "slug", "excerpt", "content", "category", "author", "published", "createdAt", "updatedAt"]
+    },
+    "NewsletterSubscriber": {
+      "title": "NewsletterSubscriber",
+      "description": "Storefront newsletter email subscriber.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "createdAt"]
+    },
+    "Testimonial": {
+      "title": "Testimonial",
+      "description": "Admin-managed customer testimonial.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 120 },
+        "location": { "type": "string", "maxLength": 120 },
+        "quote": { "type": "string", "maxLength": 600 },
+        "productName": { "type": "string", "maxLength": 140 },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "quote", "active", "createdAt"]
+    },
+    "StoreSetting": {
+      "title": "StoreSetting",
+      "description": "Public storefront appearance, business info, SEO, and non-secret payment/shipping settings.",
+      "type": "object",
+      "properties": {
+        "key": { "type": "string", "maxLength": 60 },
+        "data": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["key", "data", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable admin action audit log.",
+      "type": "object",
+      "properties": {
+        "actorUid": { "type": "string", "maxLength": 128 },
+        "actorEmail": { "type": "string", "maxLength": 200 },
+        "action": { "type": "string", "maxLength": 120 },
+        "target": { "type": "string", "maxLength": 200 },
+        "details": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorUid", "actorEmail", "action", "target", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": { "$ref": "#/entities/UserProfile" }, "description": "Registered user profiles (owner/admin only)" },
+    "/userAddresses/{addressId}": { "schema": { "$ref": "#/entities/UserAddress" }, "description": "Customer saved addresses" },
+    "/adminUsers/{uid}": { "schema": { "$ref": "#/entities/AdminUser" }, "description": "Authorized admin users and roles" },
+    "/roles/{roleId}": { "schema": { "$ref": "#/entities/RoleDefinition" }, "description": "Role permission definitions" },
+    "/categories/{categoryId}": { "schema": { "$ref": "#/entities/Category" }, "description": "Product categories" },
+    "/products/{productId}": { "schema": { "$ref": "#/entities/Product" }, "description": "Organic food products" },
+    "/productReviews/{reviewId}": { "schema": { "$ref": "#/entities/ProductReview" }, "description": "Product reviews" },
+    "/wishlists/{userId}": { "schema": { "$ref": "#/entities/Wishlist" }, "description": "Customer wishlists" },
+    "/carts/{userId}": { "schema": { "$ref": "#/entities/Cart" }, "description": "Customer persisted carts" },
+    "/orders/{orderId}": { "schema": { "$ref": "#/entities/Order" }, "description": "Customer orders" },
+    "/orderTracking/{orderNumber}": { "schema": { "$ref": "#/entities/OrderTracking" }, "description": "PII-free public order tracking snapshots" },
+    "/coupons/{couponId}": { "schema": { "$ref": "#/entities/Coupon" }, "description": "Discount coupons" },
+    "/inventoryMovements/{movementId}": { "schema": { "$ref": "#/entities/InventoryMovement" }, "description": "Stock movement audit trail" },
+    "/suppliers/{supplierId}": { "schema": { "$ref": "#/entities/Supplier" }, "description": "Suppliers" },
+    "/purchases/{purchaseId}": { "schema": { "$ref": "#/entities/Purchase" }, "description": "Purchase entries" },
+    "/expenses/{expenseId}": { "schema": { "$ref": "#/entities/Expense" }, "description": "Business expenses" },
+    "/shippingZones/{zoneId}": { "schema": { "$ref": "#/entities/ShippingZone" }, "description": "Delivery zones and fees" },
+    "/shipments/{shipmentId}": { "schema": { "$ref": "#/entities/Shipment" }, "description": "Courier shipments" },
+    "/returns/{returnId}": { "schema": { "$ref": "#/entities/ReturnRequest" }, "description": "Return and refund requests" },
+    "/notifications/{notificationId}": { "schema": { "$ref": "#/entities/Notification" }, "description": "In-app notifications" },
+    "/homepageSections/{sectionId}": { "schema": { "$ref": "#/entities/HomepageSection" }, "description": "CMS homepage sections" },
+    "/navigationMenus/{menuId}": { "schema": { "$ref": "#/entities/NavigationMenu" }, "description": "CMS navigation menus" },
+    "/pages/{pageId}": { "schema": { "$ref": "#/entities/CmsPage" }, "description": "Editable storefront pages" },
+    "/blogPosts/{postId}": { "schema": { "$ref": "#/entities/BlogPost" }, "description": "Blog journal posts" },
+    "/newsletterSubscribers/{subscriberId}": { "schema": { "$ref": "#/entities/NewsletterSubscriber" }, "description": "Newsletter subscribers" },
+    "/testimonials/{testimonialId}": { "schema": { "$ref": "#/entities/Testimonial" }, "description": "Customer testimonials" },
+    "/storeSettings/{settingId}": { "schema": { "$ref": "#/entities/StoreSetting" }, "description": "Public storefront settings" },
+    "/auditLogs/{logId}": { "schema": { "$ref": "#/entities/AuditLog" }, "description": "Admin audit logs" }
+  }
+}

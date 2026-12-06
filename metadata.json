@@ -1,0 +1,6 @@
+{
+  "name": "ZARAF FOOD — Pure Organic & Natural Food Bangladesh",
+  "description": "Shop pure natural honey, premium dates, nuts, dry fruits, ghee, and organic groceries from ZARAF FOOD (জারাফ ফুড), Savar, Dhaka, Bangladesh.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

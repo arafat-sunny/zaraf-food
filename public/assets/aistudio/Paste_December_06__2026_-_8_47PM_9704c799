@@ -1,0 +1,1185 @@
+MASTER DEVELOPMENT PROMPT: ZARAF FOOD
+Complete Premium Organic Food E-Commerce Platform — Bangladesh
+Act as a senior full-stack software architect, UI/UX designer, e-commerce specialist, database engineer, and security engineer.
+Your task is to design and develop a complete, production-ready, premium organic food e-commerce platform for a Bangladeshi brand called ZARAF FOOD (জারাফ ফুড).
+This must be a real, fully functional e-commerce application, not just a visual prototype, landing page, or static frontend.
+Build the complete frontend, backend, database, authentication system, customer dashboard, and a powerful, highly customizable admin dashboard.
+Every major section of the website must be editable and manageable from the admin panel without modifying source code.
+The platform must be mobile-first, fast, responsive, SEO-friendly, secure, scalable, and optimized for customers in Bangladesh.
+________________________________________
+1. BRAND IDENTITY & BUSINESS INFORMATION
+Brand Name: ZARAF FOOD
+Bengali Name: জারাফ ফুড
+Business Category: Organic Food, Natural Food, Healthy Food, Pure Food, Honey, Nuts, Dry Fruits, Dates, and Grocery Products.
+Owner: Athar Ali (আতহার আলী)
+Business Location: Savar, Dhaka, Bangladesh.
+WhatsApp / Customer Support: +8801797968146 
+Facebook page link: https://www.facebook.com/profile.php?id=61578351697429
+Admin Email Accounts:
+•	aliasraf0162@gmail.com
+•	arafatsunnythree@gmail.com
+These two email addresses should be configured as authorized initial administrator accounts. Never expose administrator credentials or private administrative information on the public website.
+Brand Logo:
+Use the uploaded ZARAF FOOD logo as the official brand logo throughout the website.
+Important:
+•	Do not redesign, distort, recolor, crop, or recreate the logo.
+•	Preserve its original proportions.
+•	Support transparent PNG/WebP logo assets.
+•	Provide configurable light-background and dark-background logo placements.
+•	Make logo replacement possible from the admin panel.
+________________________________________
+2. DESIGN SYSTEM & COLOR PALETTE
+Create a distinctive visual identity based on the actual logo colors.
+Primary colors
+•	Primary Green: #097308
+•	Deep Forest Green: #064F08
+•	Golden Yellow: #EAAF08
+•	Light Golden: #F8D76B
+•	Warm Cream: #FFFDF5
+•	Natural Beige: #F5F0E4
+•	Soft Green: #EEF5E9
+•	Dark Text: #202820
+•	Secondary Text: #697568
+•	White: #FFFFFF
+•	Border: #E6E9DF
+Design philosophy
+The website should communicate:
+•	Natural purity
+•	Organic lifestyle
+•	Trust and authenticity
+•	Freshness
+•	Premium quality
+•	Healthy living
+•	Simplicity and elegance
+Avoid a generic grocery-store template.
+Create a premium editorial-style organic food shopping experience.
+Use:
+•	Large beautiful food photography.
+•	Organic curved shapes.
+•	Subtle botanical illustrations.
+•	Soft rounded corners.
+•	Elegant whitespace.
+•	Premium product cards.
+•	Subtle shadows.
+•	Sophisticated typography.
+•	Smooth transitions.
+•	Beautiful hover effects.
+•	Well-designed badges and labels.
+Typography
+Use Google Fonts:
+•	Hind Siliguri: Bengali headings and body.
+•	Inter: English UI and supporting text.
+•	Playfair Display: Premium editorial headings.
+Use appropriate font weights and ensure Bengali characters render beautifully.
+Define a consistent typography system with responsive font sizes.
+________________________________________
+3. TECHNOLOGY STACK & ARCHITECTURE
+Use the following technology stack:
+Frontend
+•	React
+•	TypeScript
+•	Vite
+•	Tailwind CSS
+•	Lucide React icons
+•	Framer Motion for animations
+•	React Router
+•	React Hook Form
+•	Zod validation
+Backend
+•	Firebase Authentication
+•	Cloud Firestore
+•	Firebase Storage
+•	Firebase Cloud Functions
+•	Firebase Hosting
+Use the latest stable compatible versions.
+Architecture requirements:
+1.	Create a clean, modular, scalable project structure.
+2.	Separate frontend components, services, hooks, utilities, types, and backend functions.
+3.	Use reusable components.
+4.	Implement centralized error handling.
+5.	Implement loading, success, empty, and error states.
+6.	Use proper database indexing.
+7.	Use server-side validation for sensitive operations.
+8.	Use secure Firestore and Storage rules.
+9.	Never expose secret API keys in frontend code.
+10.	Use environment variables and Firebase configuration properly.
+Use Firebase as the primary backend and database.
+Do not use localStorage as the primary database. It may only be used for non-sensitive temporary preferences or cart persistence.
+The application must remain functional after deployment and must not depend on the development environment.
+________________________________________
+4. WEBSITE STRUCTURE & PUBLIC PAGES
+Create the following pages.
+A. Homepage
+This is the most important page.
+Design it as a premium organic food brand storefront.
+Header
+Create a beautiful sticky header containing:
+•	ZARAF FOOD logo.
+•	Home.
+•	Shop.
+•	Categories.
+•	About Us.
+•	Our Quality.
+•	Blog / Journal.
+•	Contact.
+•	Search.
+•	Account.
+•	Wishlist.
+•	Shopping Cart.
+Header requirements:
+•	Responsive desktop navigation.
+•	Mobile hamburger navigation.
+•	Beautiful mobile drawer.
+•	Sticky header on scrolling.
+•	Search overlay.
+•	Cart count badge.
+•	Wishlist count badge.
+•	Announcement bar.
+•	Configurable announcement text from admin.
+•	Optional WhatsApp floating contact button.
+Hero Section
+Take inspiration from the visual composition of the supplied PlushPaw design prompt, but create an original organic food-themed composition.
+Desktop layout:
+•	Large editorial-style heading.
+•	Beautiful organic food photography.
+•	Floating product highlight card on the left.
+•	Supporting promotional card on the right.
+•	Large food photography across the lower section.
+•	Attractive CTA buttons.
+•	Elegant botanical visual elements.
+Suggested heading:
+"প্রকৃতির বিশুদ্ধতা, প্রতিদিনের খাবারে"
+English subtitle:
+"Discover the goodness of nature with carefully selected pure and natural foods."
+CTA:
+•	এখনই কিনুন
+•	আমাদের পণ্য দেখুন
+Use premium images of:
+•	Natural honey.
+•	Almonds and cashews.
+•	Dates.
+•	Dry fruits.
+•	Seeds.
+•	Fresh organic food ingredients.
+Do not use pet-related visuals from the reference design.
+Mobile layout:
+•	Centered heading.
+•	Short subtitle.
+•	Large product photography.
+•	Two compact promotional cards.
+•	Clear shopping CTA.
+•	Optimized spacing and image sizing.
+Hero text, images, CTA links, background, and layout should be editable from the admin panel.
+Homepage Sections
+Build these sections:
+1.	Announcement bar.
+2.	Main navigation.
+3.	Hero banner.
+4.	Trust indicators.
+5.	Featured categories.
+6.	Best-selling products.
+7.	New arrivals.
+8.	Featured products.
+9.	Seasonal offers.
+10.	Promotional banner.
+11.	Why Choose ZARAF FOOD?
+12.	Organic and natural food benefits.
+13.	Featured collections.
+14.	Customer testimonials.
+15.	Latest blog articles.
+16.	Newsletter subscription.
+17.	Instagram / Social media gallery.
+18.	FAQ preview.
+19.	Footer.
+Every section should be independently configurable from the admin panel.
+Admin must be able to:
+•	Enable or disable sections.
+•	Change section order.
+•	Edit headings and descriptions.
+•	Upload or replace images.
+•	Change button labels and links.
+•	Select products to feature.
+•	Adjust section backgrounds.
+•	Configure desktop and mobile layouts where applicable.
+________________________________________
+5. PRODUCT CATALOGUE & SHOPPING SYSTEM
+Create a complete product management and shopping experience.
+Product Categories
+Allow administrators to create unlimited categories and subcategories.
+Example initial categories:
+•	Natural Honey
+•	Nuts & Seeds
+•	Dry Fruits
+•	Dates
+•	Healthy Snacks
+•	Organic Food
+•	Gift Hampers
+•	Special Collections
+These are starter examples, not fixed categories.
+Product Listing Page
+Include:
+•	Product grid.
+•	Product images.
+•	Product names.
+•	Regular prices.
+•	Sale prices.
+•	Discount percentages.
+•	Stock availability.
+•	Ratings and reviews.
+•	Quick view.
+•	Add to cart.
+•	Wishlist button.
+Filters
+Implement functional filters:
+•	Category.
+•	Price range.
+•	Brand.
+•	Availability.
+•	Discount.
+•	Product type.
+•	Rating.
+•	Featured products.
+Sorting
+•	Latest.
+•	Popularity.
+•	Price low to high.
+•	Price high to low.
+•	Best selling.
+•	Top rated.
+Product Details Page
+Every product should have:
+•	Multiple product images.
+•	Image gallery.
+•	Zoom functionality.
+•	Product name.
+•	SKU.
+•	Regular price.
+•	Discounted price.
+•	Stock status.
+•	Weight and size variations.
+•	Quantity selector.
+•	Add to cart.
+•	Buy now.
+•	Wishlist.
+•	Product description.
+•	Product specifications.
+•	Ingredients.
+•	Nutritional information (where provided).
+•	Storage instructions.
+•	Origin information (where provided).
+•	Packaging information.
+•	Related products.
+•	Frequently bought together.
+•	Customer reviews.
+•	Delivery information.
+Allow variable product options such as:
+•	250g
+•	500g
+•	1kg
+•	Custom sizes
+Each variation can have its own price, SKU, stock quantity, and image.
+All product information must be editable from the admin dashboard.
+Never invent organic certifications, nutritional facts, country of origin, or product health claims. Only display verified information entered by the administrator.
+________________________________________
+6. CART & CHECKOUT SYSTEM
+Build a complete functional shopping cart.
+Shopping Cart
+Features:
+•	Add products.
+•	Remove products.
+•	Increase/decrease quantity.
+•	Change product variations.
+•	Automatically calculate subtotal.
+•	Apply coupon codes.
+•	Calculate discounts.
+•	Calculate delivery charges.
+•	Display total payable amount.
+•	Persist cart across sessions for signed-in users.
+•	Merge guest cart after login.
+Checkout Page
+Create a simple, clean, conversion-focused Bangladeshi checkout page.
+Required fields:
+•	Customer name.
+•	Mobile number.
+•	Alternative phone (optional).
+•	Email (optional).
+•	District.
+•	Upazila / Thana.
+•	Area.
+•	Full delivery address.
+•	Order notes.
+•	Payment method.
+Payment methods:
+1.	Cash on Delivery (COD).
+2.	bKash.
+3.	Nagad.
+4.	SSLCommerz.
+5.	Other payment methods configurable from admin.
+Payment integration requirements:
+•	Build a proper payment-provider abstraction.
+•	Implement secure server-side payment initiation.
+•	Verify payment transactions through backend callbacks.
+•	Verify transaction status before marking an order as paid.
+•	Store transaction IDs and payment status.
+•	Handle failed, pending, cancelled, and successful payments.
+•	Never trust a payment-success message from the frontend alone.
+Important: Do not simulate successful payments or pretend that payment gateways are connected without real credentials and verified API integration.
+Create configurable placeholders for gateway credentials and document the activation process.
+Order Confirmation
+After successful order placement:
+•	Generate unique order ID.
+•	Show order summary.
+•	Display payment information.
+•	Display delivery information.
+•	Send confirmation notification when configured.
+•	Provide order tracking link.
+Guest checkout must be supported.
+Customers should not be forced to create an account before purchasing.
+________________________________________
+7. BANGLADESH-SPECIFIC E-COMMERCE FEATURES
+This section is extremely important.
+Build the platform according to actual Bangladeshi e-commerce practices.
+Phone numbers
+•	Support Bangladeshi mobile numbers.
+•	Normalize numbers to +880 format internally.
+•	Validate phone numbers.
+•	Display numbers in familiar local format.
+Address system
+Support:
+•	Division.
+•	District.
+•	Upazila / Thana.
+•	Area.
+•	Road / House.
+•	Postal code.
+•	Delivery instructions.
+Allow admin to manage delivery zones.
+Delivery charge management
+Admin should be able to configure:
+•	Inside Dhaka delivery.
+•	Outside Dhaka delivery.
+•	Savar delivery.
+•	Custom delivery zones.
+•	District-specific delivery charges.
+•	Free delivery threshold.
+•	Weight-based delivery charges.
+•	Special product delivery charges.
+Do not hardcode delivery fees.
+Courier integration
+Prepare integration architecture for:
+•	Pathao Courier.
+•	Steadfast Courier.
+•	RedX.
+•	Other courier providers.
+Features:
+•	Create shipment.
+•	Submit customer details.
+•	Submit parcel information.
+•	Receive tracking ID.
+•	Track shipment.
+•	Update delivery status.
+•	View courier response.
+•	Handle failed delivery.
+•	Handle returned parcels.
+If API credentials are unavailable, provide manual courier management as a fully functional alternative.
+Order statuses
+Implement:
+•	Pending.
+•	Confirmed.
+•	Processing.
+•	Ready to Ship.
+•	Shipped.
+•	Out for Delivery.
+•	Delivered.
+•	Cancelled.
+•	Returned.
+•	Refunded.
+Maintain an order status history with timestamps.
+Other Bangladesh-specific features
+•	COD availability by delivery zone.
+•	Delivery fee visibility before checkout.
+•	Customer phone verification architecture.
+•	WhatsApp customer support.
+•	Bangla currency formatting.
+•	BDT currency.
+•	Local date and time formatting.
+•	Asia/Dhaka timezone.
+•	Printable invoices.
+•	Cash collection tracking.
+•	Refund management.
+________________________________________
+8. CUSTOMER ACCOUNT & DASHBOARD
+Create a complete customer dashboard.
+Features:
+•	Customer registration.
+•	Login.
+•	Logout.
+•	Forgot password.
+•	Password reset.
+•	Email verification where applicable.
+•	Profile management.
+•	Phone number.
+•	Saved addresses.
+•	Order history.
+•	Order details.
+•	Order tracking.
+•	Wishlist.
+•	Reviews.
+•	Return requests.
+•	Refund requests.
+•	Change password.
+•	Account deletion request.
+Support guest customers and registered customers.
+Customer dashboard should be clean, responsive, and easy to navigate.
+________________________________________
+9. ADVANCED WISHLIST & REVIEW SYSTEM
+Wishlist
+•	Add products.
+•	Remove products.
+•	Move wishlist products to cart.
+•	Persist wishlist for signed-in customers.
+Product Reviews
+Customers who have purchased a product should be able to submit reviews.
+Features:
+•	Star rating.
+•	Written review.
+•	Optional image upload.
+•	Verified purchase label.
+•	Admin approval.
+•	Review moderation.
+•	Report inappropriate reviews.
+Do not generate fake reviews or fake customer ratings.
+________________________________________
+10. POWERFUL ADMIN DASHBOARD
+Build a separate, professional admin dashboard.
+Admin route example:
+/admin
+The dashboard must be protected by Firebase Authentication and server-side role verification.
+Only authorized administrators should access it.
+Do not rely on hiding the admin URL or frontend-only checks for security.
+Dashboard Overview
+Display:
+•	Total revenue.
+•	Today's sales.
+•	Monthly sales.
+•	Total orders.
+•	Pending orders.
+•	Processing orders.
+•	Completed orders.
+•	Cancelled orders.
+•	Total customers.
+•	New customers.
+•	Total products.
+•	Low-stock products.
+•	Out-of-stock products.
+•	Total discounts.
+•	Pending refunds.
+Include:
+•	Revenue chart.
+•	Order analytics chart.
+•	Monthly sales chart.
+•	Top-selling products.
+•	Recent orders.
+•	Recent customers.
+•	Low-stock alerts.
+Charts should use real database information.
+Never show fabricated business statistics.
+A. Product Management
+Full CRUD operations:
+•	Create products.
+•	Edit products.
+•	Delete products.
+•	Duplicate products.
+•	Archive products.
+•	Upload multiple images.
+•	Manage categories.
+•	Manage product variations.
+•	Manage SKU.
+•	Manage stock.
+•	Manage regular price.
+•	Manage sale price.
+•	Manage descriptions.
+•	Manage specifications.
+•	Manage SEO metadata.
+•	Manage featured status.
+•	Manage publication status.
+Support bulk product operations and CSV import/export.
+B. Category Management
+•	Create categories.
+•	Edit categories.
+•	Delete categories.
+•	Upload category images.
+•	Add subcategories.
+•	Change category order.
+•	Enable/disable categories.
+C. Order Management
+•	View all orders.
+•	Search orders.
+•	Filter by status.
+•	Filter by date.
+•	View complete order details.
+•	Update order status.
+•	Confirm orders.
+•	Cancel orders.
+•	Assign courier.
+•	Add tracking ID.
+•	Print invoices.
+•	Add internal notes.
+•	Add customer-visible notes.
+•	Manage COD collection.
+•	Manage refunds.
+•	View payment status.
+Stock must be updated consistently when orders are placed, cancelled, or refunded, with proper safeguards against duplicate processing.
+D. Customer Management
+•	View customers.
+•	Search customers.
+•	View purchase history.
+•	View customer addresses.
+•	View lifetime spending.
+•	View order count.
+•	Add internal notes.
+•	Block/unblock accounts where appropriate.
+E. Inventory Management
+•	Stock quantity.
+•	Stock adjustment.
+•	Stock movement history.
+•	Low-stock threshold.
+•	Out-of-stock alerts.
+•	Stock in.
+•	Stock out.
+•	Damaged stock.
+•	Product-level inventory report.
+F. Coupon & Discount Management
+Create a flexible discount system.
+Coupon types:
+•	Percentage discount.
+•	Fixed amount discount.
+•	Free shipping.
+•	Product-specific discount.
+•	Category-specific discount.
+Options:
+•	Coupon code.
+•	Start date.
+•	Expiry date.
+•	Minimum purchase.
+•	Maximum discount.
+•	Usage limit.
+•	Per-customer limit.
+•	Active/inactive status.
+G. Website Content Management System (CMS)
+This is one of the most important requirements.
+The admin must be able to customize the entire public website without coding.
+Manage:
+•	Homepage hero.
+•	Hero images.
+•	Promotional banners.
+•	Homepage sections.
+•	Navigation menus.
+•	Footer.
+•	About Us.
+•	Contact page.
+•	FAQ.
+•	Privacy Policy.
+•	Terms and Conditions.
+•	Return Policy.
+•	Shipping Policy.
+•	Blog.
+•	Testimonials.
+•	Announcement bar.
+•	Social media links.
+Create a visual section-management interface.
+Allow:
+•	Enable/disable.
+•	Reorder.
+•	Edit text.
+•	Upload images.
+•	Change links.
+•	Change backgrounds.
+•	Change button colors.
+•	Preview changes.
+•	Publish changes.
+Use reusable templates and structured content instead of hardcoding homepage text.
+H. Theme Customization
+Provide a dedicated appearance settings panel.
+Admin can edit:
+•	Primary color.
+•	Secondary color.
+•	Background color.
+•	Text color.
+•	Button colors.
+•	Border radius.
+•	Logo.
+•	Favicon.
+•	Typography settings.
+•	Header style.
+•	Footer style.
+•	Button styles.
+•	Product card appearance.
+Include a live preview and safe reset-to-default option.
+I. Business Settings
+Manage:
+•	Store name.
+•	Store logo.
+•	Business address.
+•	Phone.
+•	WhatsApp.
+•	Email.
+•	Business hours.
+•	Social links.
+•	Currency.
+•	Tax settings.
+•	Invoice details.
+•	Delivery charges.
+•	Free shipping threshold.
+•	COD settings.
+Initial business information:
+Owner: Athar Ali
+Location: Savar, Dhaka, Bangladesh
+WhatsApp: 01797-968146
+J. Payment Settings
+Admin can configure:
+•	COD.
+•	bKash.
+•	Nagad.
+•	SSLCommerz.
+•	Payment instructions.
+•	Gateway activation/deactivation.
+•	Sandbox/production mode.
+Credentials must be stored securely on the server, never in public frontend configuration or Firestore documents accessible to customers.
+K. Shipping Settings
+•	Shipping zones.
+•	Delivery rates.
+•	Free delivery rules.
+•	Courier settings.
+•	Courier API configuration.
+•	Tracking settings.
+•	Shipment history.
+L. Admin User & Role Management
+Implement role-based access control.
+Suggested roles:
+1.	Super Admin.
+2.	Administrator.
+3.	Order Manager.
+4.	Product Manager.
+5.	Inventory Manager.
+6.	Customer Support.
+7.	Content Editor.
+Each role should have configurable permissions.
+The initial owner account should be assigned Super Admin privileges.
+Create an audit log for important administrative actions.
+M. Reports & Analytics
+Create detailed reports:
+•	Daily sales.
+•	Weekly sales.
+•	Monthly sales.
+•	Yearly sales.
+•	Product sales.
+•	Category sales.
+•	Customer reports.
+•	Order reports.
+•	Inventory reports.
+•	Payment reports.
+•	Refund reports.
+•	Delivery reports.
+•	Profit and expense reports.
+Provide date filters and CSV export.
+For profit calculations, allow administrators to enter product purchase cost, packaging cost, and other relevant expenses. Clearly distinguish revenue from profit.
+________________________________________
+11. INVENTORY, PURCHASE & EXPENSE MANAGEMENT
+Include an optional but fully functional business management module.
+Supplier Management
+•	Supplier name.
+•	Phone.
+•	Address.
+•	Email.
+•	Products supplied.
+•	Purchase history.
+•	Outstanding balance.
+Purchase Management
+•	Purchase entry.
+•	Supplier selection.
+•	Product selection.
+•	Quantity.
+•	Purchase price.
+•	Total purchase cost.
+•	Purchase date.
+•	Payment status.
+•	Notes.
+Expense Management
+Categories:
+•	Product purchasing.
+•	Packaging.
+•	Delivery.
+•	Marketing.
+•	Staff.
+•	Rent.
+•	Utilities.
+•	Other expenses.
+Include:
+•	Expense entry.
+•	Expense category.
+•	Amount.
+•	Date.
+•	Payment method.
+•	Description.
+•	Attachment upload.
+Financial Overview
+Show:
+•	Total sales.
+•	Total product costs.
+•	Total expenses.
+•	Estimated gross profit.
+•	Estimated net profit.
+•	Outstanding supplier payments.
+Clearly label estimated figures and avoid treating gross order revenue as actual profit.
+________________________________________
+12. SEARCH & DISCOVERY
+Create a modern search experience.
+Features:
+•	Instant search suggestions.
+•	Search products.
+•	Search categories.
+•	Search by SKU.
+•	Search by product keywords.
+•	Recent searches.
+•	Popular searches.
+•	No-results suggestions.
+Make search work in Bengali and English as far as practical.
+________________________________________
+13. BLOG & CONTENT MARKETING
+Create a complete blog system.
+Admin can:
+•	Create articles.
+•	Edit articles.
+•	Delete articles.
+•	Upload cover images.
+•	Add categories.
+•	Add tags.
+•	Schedule publication.
+•	Manage authors.
+•	Edit SEO title and description.
+Suggested content topics:
+•	Natural honey.
+•	Benefits of nuts.
+•	Healthy eating habits.
+•	Dates and their uses.
+•	Food storage.
+•	Organic food awareness.
+Do not publish unverified medical claims or claim that foods cure diseases.
+________________________________________
+14. NOTIFICATION SYSTEM
+Implement an in-app notification system.
+Admin notifications:
+•	New order.
+•	Low stock.
+•	Out of stock.
+•	New customer.
+•	Return request.
+•	Refund request.
+•	Payment failure.
+Customer notifications:
+•	Order confirmation.
+•	Order processing.
+•	Shipment dispatched.
+•	Delivery updates.
+•	Cancellation.
+•	Refund updates.
+Prepare optional integrations for:
+•	Email notifications.
+•	WhatsApp Business API.
+•	SMS providers used in Bangladesh.
+Use real provider APIs only when credentials are configured.
+Do not pretend that messages have been sent when no provider is connected.
+________________________________________
+15. SEO & PERFORMANCE
+Implement proper technical SEO.
+Features:
+•	Dynamic page titles.
+•	Meta descriptions.
+•	Open Graph metadata.
+•	Canonical URLs.
+•	XML sitemap.
+•	Robots.txt.
+•	Product structured data.
+•	Organization structured data.
+•	Breadcrumb structured data.
+•	Clean URL slugs.
+•	Image alt text.
+•	Search-friendly category pages.
+Performance requirements:
+•	Lazy loading.
+•	Responsive images.
+•	WebP/AVIF support.
+•	Code splitting.
+•	Optimized bundles.
+•	Caching.
+•	Avoid unnecessary database reads.
+•	Pagination for large product lists.
+•	Debounced search.
+•	Loading skeletons.
+Aim for excellent Core Web Vitals and mobile performance.
+________________________________________
+16. SECURITY & DATA PROTECTION
+Security is mandatory.
+Implement:
+•	Firebase Authentication.
+•	Role-based authorization.
+•	Server-side admin verification.
+•	Firestore Security Rules.
+•	Firebase Storage Security Rules.
+•	Input validation.
+•	Rate limiting for sensitive endpoints.
+•	Secure payment verification.
+•	Protected admin routes.
+•	Protection against unauthorized price changes.
+•	Protection against unauthorized order modification.
+•	Safe image upload validation.
+•	Audit logging.
+•	Secure environment variables.
+Customers must never be able to modify product prices, payment status, order totals, admin roles, or stock values directly.
+Sensitive operations must go through trusted backend functions.
+Never store plaintext passwords.
+Never place private API credentials in frontend code.
+Create a clear deployment and security checklist.
+________________________________________
+17. CUSTOMER EXPERIENCE & MICRO-INTERACTIONS
+Use premium interactions inspired by high-end modern e-commerce websites.
+Implement:
+•	Smooth page transitions.
+•	Staggered hero animations.
+•	Fade-up animations.
+•	Image reveal animations.
+•	Product hover zoom.
+•	Animated add-to-cart feedback.
+•	Smooth cart drawer.
+•	Wishlist heart animation.
+•	Search overlay.
+•	Beautiful dropdown menus.
+•	Toast notifications.
+•	Skeleton loaders.
+•	Smooth scrolling.
+•	Subtle floating botanical decorations.
+Use Framer Motion and CSS keyframes appropriately.
+Respect prefers-reduced-motion.
+Animations must never interfere with shopping functionality or accessibility.
+________________________________________
+18. RESPONSIVE DESIGN
+The website must be fully responsive.
+Support:
+•	Small mobile: 320px and above.
+•	Standard mobile.
+•	Large mobile.
+•	Tablet.
+•	Laptop.
+•	Desktop.
+•	Large desktop.
+Mobile-first priorities:
+•	Easy navigation.
+•	Large touch targets.
+•	Fast product browsing.
+•	Sticky add-to-cart where appropriate.
+•	Mobile checkout optimization.
+•	Bottom navigation where useful.
+•	Proper image cropping.
+•	No horizontal overflow.
+The mobile experience must feel like a premium shopping application.
+________________________________________
+19. FOOTER DESIGN
+Create a sophisticated multi-column footer.
+Include:
+Brand section
+•	Logo.
+•	Short brand description.
+•	Social media links.
+Quick Links
+•	Home.
+•	Shop.
+•	About.
+•	Contact.
+•	Blog.
+Customer Service
+•	FAQ.
+•	Shipping Policy.
+•	Return Policy.
+•	Privacy Policy.
+•	Terms and Conditions.
+Contact Information
+•	Savar, Dhaka, Bangladesh.
+•	WhatsApp: 01797-968146.
+•	Business email (editable).
+Newsletter
+•	Email subscription form.
+Payment Methods
+•	Display supported payment logos only when those methods are actually enabled.
+Include copyright information and configurable footer credits.
+________________________________________
+20. REQUIRED DATABASE STRUCTURE
+Design a scalable Firestore database.
+Create properly structured collections for:
+•	users
+•	userAddresses
+•	adminUsers
+•	roles
+•	permissions
+•	products
+•	categories
+•	productReviews
+•	wishlists
+•	carts
+•	orders
+•	orderItems
+•	payments
+•	transactions
+•	coupons
+•	inventory
+•	inventoryMovements
+•	suppliers
+•	purchases
+•	expenses
+•	shippingZones
+•	shipments
+•	returns
+•	refunds
+•	notifications
+•	banners
+•	homepageSections
+•	navigationMenus
+•	pages
+•	blogPosts
+•	newsletterSubscribers
+•	testimonials
+•	storeSettings
+•	paymentSettings
+•	shippingSettings
+•	auditLogs
+You may optimize the schema using Firestore subcollections where appropriate.
+Requirements:
+•	Use consistent document IDs.
+•	Add createdAt and updatedAt timestamps.
+•	Use server timestamps for sensitive records.
+•	Design indexes.
+•	Avoid unnecessary duplication.
+•	Use Firestore transactions or batch writes for critical operations.
+•	Implement pagination.
+•	Handle concurrent stock updates safely.
+Provide database setup documentation.
+________________________________________
+21. INITIAL WEBSITE CONTENT
+Use realistic sample content to make the website visually complete.
+Create sample products such as:
+•	Premium Natural Honey.
+•	Black Seed Flower Honey.
+•	Litchi Flower Honey.
+•	Mustard Flower Honey.
+•	Almonds.
+•	Cashew Nuts.
+•	Pistachios.
+•	Premium Dates.
+•	Dried Fruits.
+•	Mixed Nuts.
+•	Healthy Snack Box.
+Important:
+These are demo products only. Use clearly marked sample prices, placeholder stock, and sample descriptions.
+Do not invent actual product certifications, customer reviews, customer numbers, or business achievements.
+The administrator must be able to replace all demo content.
+Do not leave the homepage empty.
+________________________________________
+22. DESIGN REFERENCE & VISUAL QUALITY
+Use the provided PlushPaw hero prompt as a reference for:
+•	Premium editorial composition.
+•	Floating promotional cards.
+•	Oversized typography.
+•	Layered photography.
+•	Staggered animations.
+•	Responsive hero layouts.
+•	Elegant product storytelling.
+•	Micro-interactions.
+However, do not reproduce the pet store design.
+Create a completely original ZARAF FOOD visual identity.
+The final result should feel like a premium international organic food brand adapted for the Bangladeshi market.
+Avoid:
+•	Generic template appearance.
+•	Excessive green backgrounds.
+•	Too many gradients.
+•	Cluttered layouts.
+•	Cheap-looking buttons.
+•	Unnecessary animations.
+•	Fake reviews.
+•	Fake statistics.
+•	Broken image placeholders.
+Use beautiful, relevant food photography. Prefer high-quality, properly licensed images or uploaded product photography.
+________________________________________
+23. IMPORTANT ADMIN CUSTOMIZATION REQUIREMENT
+This is a core requirement of the entire project.
+The website must be highly editable.
+The owner should not need to open the code editor for normal business operations.
+From the admin panel, the owner must be able to:
+1.	Change the homepage hero heading.
+2.	Replace homepage images.
+3.	Add and remove homepage sections.
+4.	Rearrange section order.
+5.	Change theme colors.
+6.	Change logo.
+7.	Add products.
+8.	Edit products.
+9.	Change product prices.
+10.	Manage stock.
+11.	Create categories.
+12.	Manage orders.
+13.	Manage customers.
+14.	Change delivery charges.
+15.	Configure payment methods.
+16.	Create discount campaigns.
+17.	Edit website pages.
+18.	Publish blog posts.
+19.	Manage navigation.
+20.	Edit footer.
+21.	Manage testimonials.
+22.	Configure SEO.
+23.	Manage admin permissions.
+24.	View business reports.
+Create an intuitive admin interface with a sidebar, top navigation, searchable tables, filters, modal forms, and confirmation dialogs.
+Where practical, use reusable visual section templates and live previews.
+________________________________________
+24. IMPLEMENTATION STRATEGY
+Do not attempt to create a superficial application that only looks complete.
+Develop the actual application in carefully structured stages.
+Phase 1: Project Foundation
+•	Initialize React + TypeScript + Vite.
+•	Install dependencies.
+•	Configure Tailwind.
+•	Configure Firebase.
+•	Create project architecture.
+•	Build reusable UI components.
+•	Set up routing.
+Phase 2: Complete Public Frontend
+•	Homepage.
+•	Header and navigation.
+•	Product catalogue.
+•	Product details.
+•	Search.
+•	Cart.
+•	Checkout.
+•	About.
+•	Contact.
+•	Blog.
+•	Footer.
+Phase 3: Backend & Database
+•	Authentication.
+•	Firestore.
+•	Product services.
+•	Cart services.
+•	Order services.
+•	Inventory services.
+•	Payment architecture.
+•	Shipping architecture.
+•	Security rules.
+Phase 4: Customer Dashboard
+•	Profile.
+•	Addresses.
+•	Orders.
+•	Wishlist.
+•	Reviews.
+•	Returns.
+Phase 5: Admin Dashboard
+•	Dashboard analytics.
+•	Products.
+•	Categories.
+•	Orders.
+•	Customers.
+•	Inventory.
+•	Coupons.
+•	CMS.
+•	Theme settings.
+•	Payment settings.
+•	Shipping settings.
+•	Reports.
+•	Admin roles.
+Phase 6: Integration & Testing
+•	Payment integration.
+•	Courier integration.
+•	Notifications.
+•	Security validation.
+•	Responsive testing.
+•	Performance testing.
+•	Error handling.
+Phase 7: Production Deployment
+•	Firebase configuration.
+•	Firestore indexes.
+•	Security rules.
+•	Cloud Functions.
+•	Hosting.
+•	Domain configuration.
+•	SEO configuration.
+________________________________________
+25. CRITICAL DEVELOPMENT RULES
+Follow these rules throughout development:
+1.	Do not build only a landing page.
+2.	Do not use mock buttons for core functions.
+3.	Do not use fake payment success.
+4.	Do not use frontend-only authentication for admin access.
+5.	Do not hardcode product data throughout components.
+6.	Do not hardcode delivery charges.
+7.	Do not hardcode homepage content.
+8.	Do not expose admin credentials.
+9.	Do not leave core functionality unfinished.
+10.	Do not create non-functional dashboard charts.
+11.	Do not use localStorage as a substitute for Firebase.
+12.	Do not generate fake customer reviews.
+13.	Do not use arbitrary sample statistics as actual business statistics.
+14.	Do not compromise mobile responsiveness.
+15.	Do not sacrifice performance for animations.
+Every visible button must perform its intended action.
+Every form must have validation.
+Every important operation must provide user feedback.
+Every database operation must handle errors.
+Every admin operation must enforce permissions.
+If a third-party service requires credentials, implement its integration architecture, clearly indicate that configuration is required, and provide instructions to activate it.
+Never claim an integration is operational before testing it with real credentials.
+________________________________________
+26. FINAL ACCEPTANCE CRITERIA
+The completed ZARAF FOOD platform must include:
+•	Premium responsive storefront.
+•	Functional product catalogue.
+•	Product variation management.
+•	Shopping cart.
+•	Checkout.
+•	Guest checkout.
+•	Customer authentication.
+•	Customer dashboard.
+•	Order management.
+•	Inventory management.
+•	Payment architecture.
+•	Courier architecture.
+•	Coupon system.
+•	Wishlist.
+•	Product reviews.
+•	Blog.
+•	CMS.
+•	Theme customization.
+•	Full admin dashboard.
+•	Admin roles and permissions.
+•	Sales analytics.
+•	Expense management.
+•	Supplier and purchase management.
+•	SEO.
+•	Security rules.
+•	Firebase backend.
+•	Production deployment documentation.
+Before considering the project complete, test the complete customer journey:
+Browse products → Select variation → Add to cart → Checkout → Place order → Verify order in admin → Update order status → Update inventory → Track order.
+Also test:
+Admin login → Create product → Upload images → Edit price → Publish product → View on storefront.
+Test both desktop and mobile.
+Provide a final summary of:
+•	Implemented features.
+•	Firebase setup requirements.
+•	Required environment variables.
+•	Third-party API credentials needed.
+•	Deployment steps.
+•	Any remaining configuration requirements.
+Final instruction:
+Build ZARAF FOOD as a real, premium, fully functional Bangladeshi organic food e-commerce business platform.
+Prioritize excellent design, real functionality, security, easy administration, and long-term maintainability.
+Start by creating the actual project files and implementing the application. Do not stop after presenting a plan or a visual mockup.
+

@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+:root {
+  --zf-primary: #097308;
+  --zf-primary-deep: #064F08;
+  --zf-gold: #EAAF08;
+  --zf-gold-light: #F8D76B;
+  --zf-cream: #FFFDF5;
+  --zf-beige: #F5F0E4;
+  --zf-soft-green: #EEF5E9;
+  --zf-ink: #202820;
+  --zf-muted: #697568;
+  --zf-border: #E6E9DF;
+  --zf-radius: 12px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Hind Siliguri', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    color: var(--zf-ink);
+    background-color: var(--zf-cream);
+  }
+
+  .font-display {
+    font-family: 'Hind Siliguri', 'Playfair Display', Georgia, serif;
+  }
+
+  .font-bengali {
+    font-family: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif;
+  }
+
+  .font-mono-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
