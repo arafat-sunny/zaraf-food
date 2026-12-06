@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { Layout } from './components/Layout';
+import { ToastViewport } from './components/ToastViewport';
 import { StoreProvider } from './context/StoreContext';
 import { CartPage } from './pages/CartPage';
 import { CategoriesPage } from './pages/CategoriesPage';
@@ -56,6 +57,7 @@ export default function App() {
             <Route path="/admin/:section" element={<AdminDashboard />} />
             <Route path="/*" element={<StorefrontRoutes />} />
           </Routes>
+          <ToastViewport />
         </BrowserRouter>
       </StoreProvider>
     </ErrorBoundary>

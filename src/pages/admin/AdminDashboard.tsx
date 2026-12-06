@@ -106,6 +106,7 @@ export const AdminDashboard: React.FC = () => {
   // Login inputs if not signed in
   const [loginEmail, setLoginEmail] = useState('');
   const [loginPass, setLoginPass] = useState('');
+  const [authError, setAuthError] = useState<string | null>(null);
 
   // Admin dataset
   const [orders, setOrders] = useState<Order[]>([]);
@@ -197,9 +198,20 @@ export const AdminDashboard: React.FC = () => {
               Sign in with an authorized administrator account to manage ZARAF FOOD.
             </p>
           </div>
+          {authError && (
+            <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 leading-relaxed">
+              {authError}
+            </div>
+          )}
+
           <button
             type="button"
-            onClick={() => void signInWithGoogle()}
+            onClick={() => {
+              setAuthError(null);
+              void signInWithGoogle().catch((err) => {
+                setAuthError(err instanceof Error ? err.message : 'Google sign-in failed.');
+              });
+            }}
             className="w-full py-3 rounded-xl bg-[#097308] text-white text-sm font-semibold hover:bg-[#064F08]"
           >
             Continue with Google
@@ -207,10 +219,13 @@ export const AdminDashboard: React.FC = () => {
           <form
             onSubmit={async (e) => {
               e.preventDefault();
+              setAuthError(null);
               try {
                 await signInWithEmail(loginEmail, loginPass);
               } catch (err) {
-                pushToast('error', err instanceof Error ? err.message : 'Sign-in failed.');
+                const msg = err instanceof Error ? err.message : 'Sign-in failed.';
+                setAuthError(msg);
+                pushToast('error', msg);
               }
             }}
             className="space-y-3 pt-3 border-t border-[#E6E9DF] text-xs"
@@ -238,6 +253,9 @@ export const AdminDashboard: React.FC = () => {
               Sign In with Email
             </button>
           </form>
+          <p className="text-[11px] text-[#697568] text-center">
+            Authorized Admin Emails: arafatsunnythree@gmail.com, aliasraf0162@gmail.com
+          </p>
           <div className="text-center">
             <Link to="/" className="text-xs text-[#097308] underline">
               ← Return to Storefront

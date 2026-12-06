@@ -1,11 +1,13 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import {
   createUserWithEmailAndPassword,
+  getRedirectResult,
   onAuthStateChanged,
   sendEmailVerification,
   sendPasswordResetEmail,
   signInWithEmailAndPassword,
   signInWithPopup,
+  signInWithRedirect,
   signOut,
   updateProfile,
   type User,
@@ -202,6 +204,27 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     root.style.setProperty('--zf-radius', `${themeSettings.borderRadius}px`);
   }, [themeSettings]);
 
+  // Complete Google redirect sign-in if popup was blocked
+  useEffect(() => {
+    void getRedirectResult(auth)
+      .then((res) => {
+        if (res?.user) {
+          pushToast('success', 'গুগল অ্যাকাউন্ট দিয়ে সফলভাবে লগইন হয়েছে।');
+        }
+      })
+      .catch((err: unknown) => {
+        const code = (err as { code?: string })?.code || '';
+        if (code === 'auth/unauthorized-domain') {
+          pushToast(
+            'error',
+            `এই ডোমেইনটি (${window.location.hostname}) Firebase Authorized Domains-এ যোগ করা নেই।`
+          );
+        } else if (err instanceof Error) {
+          pushToast('error', err.message);
+        }
+      });
+  }, [pushToast]);
+
   // Auth listener & cart/wishlist merge
   useEffect(() => {
     const unsub = onAuthStateChanged(auth, async (firebaseUser) => {
@@ -386,8 +409,34 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   );
 
   const signInWithGoogle = useCallback(async () => {
-    await signInWithPopup(auth, googleProvider);
-    pushToast('success', 'গুগল অ্যাকাউন্ট দিয়ে সফলভাবে লগইন হয়েছে।');
+    try {
+      await signInWithPopup(auth, googleProvider);
+      pushToast('success', 'গুগল অ্যাকাউন্ট দিয়ে সফলভাবে লগইন হয়েছে।');
+    } catch (err: unknown) {
+      const code = (err as { code?: string })?.code || '';
+      if (code === 'auth/popup-blocked') {
+        pushToast('info', 'পপ-আপ ব্লক হয়েছে — রিডাইরেক্টের মাধ্যমে গুগল লগইন খোলা হচ্ছে...');
+        await signInWithRedirect(auth, googleProvider);
+        return;
+      }
+      if (code === 'auth/unauthorized-domain') {
+        const msg = `এই ডোমেইনটি (${window.location.hostname}) Firebase Authentication → Settings → Authorized domains-এ যোগ করতে হবে।`;
+        pushToast('error', msg);
+        throw new Error(msg);
+      }
+      if (code === 'auth/operation-not-allowed') {
+        const msg = 'Firebase Console-এ Google Sign-In প্রোভাইডারটি চালু (Enable) করা নেই।';
+        pushToast('error', msg);
+        throw new Error(msg);
+      }
+      if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
+        pushToast('info', 'গুগল লগইন উইন্ডো বন্ধ করা হয়েছে।');
+        return;
+      }
+      const fallbackMsg = err instanceof Error ? err.message : 'গুগল দিয়ে লগইন করা যায়নি।';
+      pushToast('error', fallbackMsg);
+      throw new Error(fallbackMsg);
+    }
   }, [pushToast]);
 
   const signInWithEmail = useCallback(

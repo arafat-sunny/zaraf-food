@@ -73,6 +73,7 @@ export const CustomerAccountPage: React.FC = () => {
   const [authEmail, setAuthEmail] = useState('');
   const [authPass, setAuthPass] = useState('');
   const [authBusy, setAuthBusy] = useState(false);
+  const [authError, setAuthError] = useState<string | null>(null);
 
   const [tab, setTab] = useState<'orders' | 'addresses' | 'wishlist' | 'returns' | 'notifications' | 'profile'>(
     (params.get('tab') as 'orders' | 'wishlist') || 'orders'
@@ -139,6 +140,7 @@ export const CustomerAccountPage: React.FC = () => {
 
   const handleAuthSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setAuthError(null);
     setAuthBusy(true);
     try {
       if (authMode === 'login') {
@@ -150,6 +152,7 @@ export const CustomerAccountPage: React.FC = () => {
       }
     } catch (err) {
       const msg = err instanceof Error ? err.message : 'লগইন করা যায়নি।';
+      setAuthError(msg);
       pushToast('error', msg);
     } finally {
       setAuthBusy(false);
@@ -185,9 +188,20 @@ export const CustomerAccountPage: React.FC = () => {
             </p>
           </div>
 
+          {authError && (
+            <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 leading-relaxed">
+              {authError}
+            </div>
+          )}
+
           <button
             type="button"
-            onClick={() => void signInWithGoogle()}
+            onClick={() => {
+              setAuthError(null);
+              void signInWithGoogle().catch((err) => {
+                setAuthError(err instanceof Error ? err.message : 'গুগল দিয়ে লগইন করা যায়নি।');
+              });
+            }}
             className="w-full py-2.5 px-4 rounded-xl border border-[#E6E9DF] bg-[#FFFDF5] hover:border-[#097308] text-sm font-semibold text-[#202820] transition-colors"
           >
             গুগল (Google) দিয়ে প্রবেশ করুন
